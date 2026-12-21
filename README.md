@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Single Orders Sheet Bot - Chrome extension
 
 This is the Single Orders Sheet Bot as a Chrome extension. You don't need Python, `START_BOT.bat` or port 5050.
@@ -121,3 +122,7 @@ Rules > *DRMTLGY fallback JSON products* > **Load a newer JSON file**, or copy t
 `manifest.json` · `background.js` (icon opens the page) · `dashboard.html/.js/.css` (page + the run) ·
 `content.js` (clicks on the ShipHero order page, KIT handling) · `rules.js` (box rules, same as rules.py) ·
 `sheet.js` (Google Sheet) · `labels.js` + `noprint.js` (Labels tab) · `data/drmtlgy_products_fallback.json` · `SheetScript.gs`
+=======
+# My-Projects
+Drmtlgy_single orders extesnion
+>>>>>>> 25417ca91fdc8e70727b41803ecb87ec1ca8d032
