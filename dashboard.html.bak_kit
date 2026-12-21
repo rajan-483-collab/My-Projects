@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single Orders Sheet Bot</title>
+<link rel="stylesheet" href="dashboard.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1><img src="icons/icon32.png" alt="" class="logo">Single Orders Sheet Bot</h1>
+    <p class="sub">DRMTLGY · Chrome extension · reads order numbers from Google Sheet, processes them in ShipHero, writes the status back</p>
+  </div>
+  <div class="topright">
+    <nav class="tabs">
+      <button class="tab active" data-tab="run">Run</button>
+      <button class="tab" data-tab="labels">Labels</button>
+      <button class="tab" data-tab="rules">Rules</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </nav>
+    <div class="iconbtns">
+      <button id="fullBtn" class="themebtn" title="Open in a full tab" aria-label="Open in a full tab">⤢</button>
+      <button id="themeBtn" class="themebtn" title="Dark / light mode" aria-label="Dark / light mode">☾</button>
+    </div>
+  </div>
+</header>
+
+<div id="tabBanner" class="banner" hidden>
+  <span>This bot is open in a full tab. It is made to work in the extension view (side panel).</span>
+  <button id="toPanelBtn" class="primary small">Open in extension view</button>
+</div>
+
+<main>
+  <!-- ───────────── RUN ───────────── -->
+  <section id="tab-run" class="pane active">
+    <div class="panel">
+      <div class="grid">
+        <label>Sub sheet name
+          <input id="tab" list="tabList" placeholder="DRM_CLUSTERS">
+          <datalist id="tabList"></datalist>
+        </label>
+        <label>Order Id column <span class="opt">(optional, faster)</span> <input id="id_col" placeholder="A"></label>
+        <label>Order number column <input id="order_col" placeholder="B or Order Number"></label>
+        <label>Status column <input id="status_col" placeholder="C or STATUS"></label>
+        <label>Starting row <input id="from_row" type="number" min="1"></label>
+        <label>Ending row <input id="to_row" type="number" min="1"></label>
+        <label>Total rows <input id="total_rows" readonly tabindex="-1" class="calc" title="Ending row - Starting row + 1"></label>
+        <label>Text for done orders <input id="done_text" placeholder="completed"></label>
+        <label>Tabs at the same time <span class="opt">(1-6: tab 1 = order 1, tab 2 = order 2, …)</span> <input id="tabs_n" type="number" min="1" max="6"></label>
+      </div>
+      <div class="checks">
+        <label class="chk"><input type="checkbox" id="skip_completed"> Skip rows already marked done</label>
+        <label class="chk"><input type="checkbox" id="dry_run"> Dry run (packs + selects box, does NOT complete or write)</label>
+      </div>
+      <div class="actions">
+        <button id="btnStart" class="primary">▶ Start</button>
+        <button id="btnRetry" class="warn">↻ Retry errors</button>
+        <button id="btnStop" class="danger">■ Stop</button>
+        <button id="btnLoad">Load rows (no run)</button>
+        <button id="btnClear" class="ghost">Clear table</button>
+        <span id="runMsg" class="msg"></span>
+      </div>
+      <p class="hint">The bot works in its own Chrome window. Keep this panel and that window open (not minimized) while it runs: closing this panel stops the run. Log in to ShipHero in this Chrome first.
+        With 2-6 tabs, the bot opens that many tabs in the same window: tab 1 does the 1st order, tab 2 the 2nd … tab 6 the 6th, then tab 1 the 7th and so on.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card"><span class="k">Total orders</span><span class="v" id="cTotal">0</span></div>
+      <div class="card ok"><span class="k">Completed</span><span class="v" id="cDone">0</span></div>
+      <div class="card bad"><span class="k">Errors</span><span class="v" id="cErr">0</span></div>
+      <div class="card wait"><span class="k">Pending</span><span class="v" id="cPend">0</span></div>
+      <div class="card mute"><span class="k">Skipped</span><span class="v" id="cSkip">0</span></div>
+      <div class="card dry" id="cardDry" hidden><span class="k">Dry run</span><span class="v" id="cDry">0</span></div>
+    </div>
+    <div class="progress"><div id="bar"></div></div>
+    <p id="status" class="status"></p>
+
+    <div class="panel">
+      <div class="tablehead">
+        <div class="filters">
+          <button class="filter active" data-f="all">All</button>
+          <button class="filter" data-f="error">Errors</button>
+          <button class="filter" data-f="completed">Completed</button>
+          <button class="filter" data-f="pending">Pending</button>
+        </div>
+        <span id="loaded" class="msg"></span>
+      </div>
+      <div class="tablewrap">
+        <table class="orders">
+          <thead><tr><th>Order number</th><th>Box</th><th class="num">Total qty</th><th class="copyth"><button id="copyRows" class="tcopy" title="Copy the rows shown: order number, box, total qty">⧉ Copy</button></th></tr></thead>
+          <tbody id="rows"><tr><td colspan="4" class="empty">No rows yet. Fill the fields and click Start (or Load rows).</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <details class="panel" open>
+      <summary>Log</summary>
+      <pre id="log"></pre>
+    </details>
+  </section>
+
+  <!-- ───────────── LABELS & PACKING SLIPS ───────────── -->
+  <section id="tab-labels" class="pane">
+    <div class="panel">
+      <h2>Labels &amp; packing slips</h2>
+      <p class="hint" style="margin:0 0 10px">For every row from Starting row to Ending row: searches the order number in ShipHero
+        <b>Manage Orders</b>, opens the order, clicks <b>View</b> (label) and <b>Packing Slip</b> in the Shipments box and saves them
+        as <code>ordernumber-L</code> in <b>Downloads\&lt;Labels folder name&gt;</b> and <code>ordernumber-P</code> in
+        <b>Downloads\&lt;Packing slips folder name&gt;</b>.
+        The order numbers (and Order Ids) are read from the sub sheet and columns below. Only the error messages of failed orders are written, in the Error column (when filled).</p>
+      <div class="grid">
+        <label>Sub sheet name <input id="lab_tab" list="tabList" placeholder="DRM_CLUSTERS"></label>
+        <label>Order Id column <span class="opt">(optional, faster)</span> <input id="lab_id_col" placeholder="A"></label>
+        <label>Order number column <input id="lab_order_col" placeholder="B or Order Number"></label>
+        <label>Error column <span class="opt">(optional: error message of each failed order is written here)</span> <input id="lab_err_col" placeholder="D or Label Error"></label>
+        <label>Starting row <input id="lab_from" type="number" min="1"></label>
+        <label>Ending row <input id="lab_to" type="number" min="1"></label>
+        <label>Total rows <input id="lab_total" readonly tabindex="-1" class="calc"></label>
+        <label>Tabs at the same time <span class="opt">(1-6: tab 1 = order 1, tab 2 = order 2, …)</span> <input id="lab_par" type="number" min="1" max="6"></label>
+      </div>
+      <div class="actions" style="margin-top:12px">
+        <span><b>Save in:</b> <span id="labDirName" class="mono">Downloads</span></span>
+        <button id="labPickDir" class="small">Choose folder…</button>
+        <button id="labDirReset" class="small ghost">Use Downloads</button>
+      </div>
+      <p class="hint" style="margin-top:4px">Choose your extension project folder (or any folder) once: the Labels and Packing slips folders
+        below are made inside it and the files are written there directly - no download, no Save As window.</p>
+      <div class="grid two" style="margin-top:12px">
+        <label>Labels folder name <span class="opt">(made in the Save in folder)</span> <input id="lab_folder_l" placeholder="DRM Labels 05-Dec"></label>
+        <label>Packing slips folder name <span class="opt">(made in the Save in folder)</span> <input id="lab_folder_p" placeholder="DRM Packing Slips 05-Dec"></label>
+      </div>
+      <div class="grid one" style="margin-top:12px">
+        <label>Manage Orders link <span class="opt">(the filters in it are used for the search)</span> <input id="lab_manage_url"></label>
+      </div>
+      <div class="checks">
+        <label class="chk"><input type="checkbox" id="lab_labels"> Labels (ordernumber-L)</label>
+        <label class="chk"><input type="checkbox" id="lab_slips"> Packing slips (ordernumber-P)</label>
+        <label class="chk"><input type="checkbox" id="lab_use_id"> Open the order straight from the Order Id column when it is filled (fastest: no search)</label>
+        <input type="checkbox" id="lab_merge" hidden>
+      </div>
+      <div class="grid one" id="labMergeBox" style="margin-top:8px">
+        <label>Merged folder name <span class="opt">(made in the Save in folder - one PDF per order: label page(s), then packing slip page(s))</span>
+          <input id="lab_folder_m" placeholder="DRM Merged 05-Dec"></label>
+      </div>
+      <div class="actions">
+        <button id="labStart" class="primary">⬇ Download labels &amp; slips</button>
+        <button id="labMerge" title="Merge the files already in the Labels and Packing slips folders by order number into the Merged folder">⧉ Merge labels &amp; slips</button>
+        <button id="labStop" class="danger">■ Stop</button>
+        <span id="labMsg" class="msg"></span>
+      </div>
+      <p class="hint">The bot works in its own Chrome window on app.shiphero.com: keep this panel and that window open. Log in to app.shiphero.com first.
+        When an order has more than one shipment, the next ones are saved as <code>-L-2</code>, <code>-P-2</code>, …<br>
+        <b>⧉ Merge labels &amp; slips</b> merges files you already have: it reads the Labels folder and the Packing slips folder above
+        (inside the Save in folder), matches <code>ordernumber-L</code> with <code>ordernumber-P</code> and saves <code>ordernumber.pdf</code> in the Merged folder
+        (the folder is made for you and the files are written straight into it - no download, no Save As).
+        The first time only, Chrome asks you to select the Save in folder (your extension project folder); it is remembered after that.</p>
+    </div>
+    <p id="labStatus" class="status"></p>
+    <div class="panel">
+      <div class="tablewrap">
+        <table class="orders">
+          <thead><tr><th>Row</th><th>Order number</th><th>Label</th><th>Packing slip</th><th id="labMergedTh" hidden>Merged</th><th>Status</th></tr></thead>
+          <tbody id="labRows"><tr><td colspan="6" class="empty">No rows yet.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <details class="panel" open>
+      <summary>Log</summary>
+      <pre id="labLog"></pre>
+    </details>
+  </section>
+
+  <!-- ───────────── RULES ───────────── -->
+  <section id="tab-rules" class="pane">
+    <div class="panel">
+      <h2>How the box is chosen</h2>
+      <ol class="how">
+        <li><b>Product rules</b> (yours, below) - top to bottom, first match wins.</li>
+        <li>Then the <b>box rule</b> chosen under General: the <b>fallback JSON file</b> (product list, bottom of this page)
+          or the <b>unit rules</b> (total units in the order). When the JSON has no box for the order, the unit rules are used.</li>
+      </ol>
+      <p class="hint">Then the box name is made from the order status on the ShipHero order:</p>
+      <ul class="how">
+        <li><b>DRMTLGY</b> or <b>Priority</b> order → <code>DRM 6 x 4 x 3</code></li>
+        <li><b>YHC</b> → <code>DRM 6 x 4 x 3_Insert_YHC</code> · <b>LTD</b> → <code>…_Insert_LTD</code> ·
+          <b>BFCM</b> → <code>…_insert_Drm_bfcm</code> · <b>GFS</b> → <code>…_Insert-GFS</code></li>
+      </ul>
+      <p class="hint">Changes apply to the next order.</p>
+    </div>
+
+    <div class="panel">
+      <h2>General</h2>
+      <div class="grid">
+        <label>Box prefix <input id="r_prefix" placeholder="DRM "></label>
+        <label>Box rule
+          <select id="r_scope">
+            <option value="all">Fallback JSON file (every order, combined formula), else unit rules</option>
+            <option value="off">Unit rules only</option>
+          </select>
+        </label>
+        <label>KIT counting
+          <select id="r_kit">
+            <option value="components">Count component rows only (kit row = 0)</option>
+            <option value="kit">Count the kit row too</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Units rules <span class="opt">(total units in the order -> box; empty max = no limit)</span></h2>
+      <div class="tscroll"><table class="edit"><thead><tr><th>Min units</th><th>Max units</th><th>Box</th><th>Note</th><th></th></tr></thead><tbody id="r_units"></tbody></table></div>
+      <button class="small" id="addUnit">+ Add units rule</button>
+    </div>
+
+    <div class="panel">
+      <h2>Product rules <span class="opt">(optional - empty is fine)</span></h2>
+      <p class="hint" style="margin:0 0 10px">Use these only when one product must go in a <b>different box</b> than the box rule gives.
+        They are checked first and win over the fallback JSON file and the unit rules. Example: SKU <code>1234</code>, qty <code>3</code>,
+        "Only this product" → <code>6 x 4 x 3</code>, so an order of 3 x 1234 gets 6 x 4 x 3 instead of 9.5 x 7.5 x 4 from the unit rules.
+        Type the box without <code>DRM</code> and without the YHC / LTD ending: those are added for you.</p>
+      <div class="tscroll"><table class="edit"><thead><tr><th>On</th><th>Match</th><th>SKU / product name</th><th>Qty</th><th>Order must</th><th>Box</th><th>Note</th><th></th></tr></thead><tbody id="r_prods"></tbody></table></div>
+      <button class="small" id="addProd">+ Add product rule</button>
+      <p class="hint">Qty: <code>1</code>, <code>2</code>, <code>1 to 3</code>, <code>3 or more</code> or <code>*</code> (any). "Only this product" = the order has just this one product line; "Contain it" = any order with this product.</p>
+    </div>
+
+
+    <div class="panel sticky">
+      <div class="actions">
+        <button id="saveRules" class="primary">Save rules</button>
+        <button id="reloadRules">Undo changes</button>
+        <button id="resetRules" class="ghost">Reset to default</button>
+        <span id="rulesMsg" class="msg"></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Test the rules <span class="opt">(check that a product gets the correct box)</span></h2>
+      <div class="grid">
+        <label>Box rule to test
+          <select id="t_scope">
+            <option value="all">Fallback JSON file (every order, combined formula), else unit rules</option>
+            <option value="off">Unit rules only</option>
+          </select>
+        </label>
+        <label>Order status
+          <select id="t_status"></select>
+        </label>
+      </div>
+      <div class="tscroll">
+        <table class="edit titems">
+          <thead><tr><th>Product (pick from the list or type a SKU / name)</th><th>Qty</th><th>KIT row</th><th></th></tr></thead>
+          <tbody id="t_items"></tbody>
+        </table>
+      </div>
+      <datalist id="productList"></datalist>
+      <div class="actions">
+        <button class="small" id="addTestItem">+ Add product</button>
+        <button id="testRules" class="primary">Test</button>
+      </div>
+      <div id="t_out" class="testout">Pick a product and click Test.</div>
+      <p class="hint">Uses the rules as they are on screen (also unsaved changes). The box rule picked here is only for this test;
+        the bot uses the one under General. A KIT row counts as 0 units when its items are in the list too (KIT counting).</p>
+    </div>
+
+    <details class="panel">
+      <summary>DRMTLGY fallback JSON products</summary>
+      <p class="hint" id="fbPath"></p>
+      <div class="actions">
+        <label class="small">Load a newer JSON file <input type="file" id="fbFile" accept=".json,application/json"></label>
+        <button class="small ghost" id="fbReset">Use the copy built into the extension</button>
+        <span id="fbMsg" class="msg"></span>
+      </div>
+      <div class="tablewrap short"><table><thead><tr><th>Product</th><th>SKU</th><th>Qty</th><th>Box</th></tr></thead><tbody id="fbRows"></tbody></table></div>
+    </details>
+  </section>
+
+  <!-- ───────────── SETTINGS ───────────── -->
+  <section id="tab-settings" class="pane">
+    <div class="panel">
+      <h2>Google Sheet connection</h2>
+      <div class="grid one">
+        <label>Spreadsheet link <input id="spreadsheet_url"></label>
+        <label>Apps Script web app link <input id="webapp_url" placeholder="https://script.google.com/macros/s/.../exec"></label>
+        <label>Password (TOKEN in the script) <input id="token"></label>
+      </div>
+      <h2>Clicking</h2>
+      <div class="checks">
+        <label class="chk"><input type="checkbox" id="trusted_clicks"> Real mouse clicks as a last try (Chrome shows "started debugging this browser" while the bot runs)</label>
+        <label class="chk"><input type="checkbox" id="block_downloads"> Cancel downloads and close the label / print tabs ShipHero opens while the bot runs</label>
+      </div>
+      <div class="actions">
+        <button id="saveSettings" class="primary">Save</button>
+        <button id="testConn">Test connection</button>
+        <span id="setMsg" class="msg"></span>
+      </div>
+      <p class="hint">First time: deploy <code>SheetScript.gs</code> (in the extension folder) as a web app - see README.md in the extension folder.</p>
+    </div>
+  </section>
+</main>
+<script src="rules.js"></script>
+<script src="sheet.js"></script>
+<script src="dashboard.js"></script>
+<script src="lib/pdf-lib.min.js"></script>
+<script src="labels.js"></script>
+</body>
+</html>

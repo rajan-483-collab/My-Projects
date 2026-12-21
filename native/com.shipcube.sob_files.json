@@ -1,0 +1,7 @@
+{
+  "name": "com.shipcube.sob_files",
+  "description": "Single Orders Bot - merges labels and packing slips in the extension folder",
+  "path": "C:\\Users\\Admin\\Documents\\shipcube files\\Order_Processing_Automation\\Order_Processing_Automation\\Single_Orders_Sheet_Bot\\extension\\native\\sob_host.bat",
+  "type": "stdio",
+  "allowed_origins": ["chrome-extension://bealpnikjepgijgohdmkoblcbibnccmf/"]
+}

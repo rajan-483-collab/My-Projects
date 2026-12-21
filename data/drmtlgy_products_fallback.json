@@ -1,0 +1,416 @@
+[
+    {
+        "item_name": "Universal Tinted Moisturizer SPF 46",
+        "quantity": "1",
+        "box_type": "6 x 4 x 3"
+    },
+    {
+        "item_name": "Needle-less® Serum",
+        "quantity": "1",
+        "box_type": "6 x 4 x 3"
+    },
+    {
+        "item_name": "Needle-less® Growth Factor Serum",
+        "quantity": "1",
+        "box_type": "6 x 4 x 3"
+    },
+    {
+        "item_name": "L.A. Refining Serum",
+        "quantity": "1",
+        "box_type": "Large Bubble mailer"
+    },
+    {
+        "item_name": "Matte Universal Tinted Moisturizer SPF 46",
+        "quantity": "1",
+        "box_type": "Large Bubble mailer"
+    },
+    {
+        "item_name": "Pumpkin Enzyme Mask",
+        "quantity": "1",
+        "box_type": "Large Bubble mailer"
+    },
+    {
+        "item_name": "Peptide Night Cream",
+        "quantity": "1",
+        "box_type": "small bubble mailer"
+    },
+    {
+        "item_name": "Brightening Eye Masks",
+        "quantity": "1",
+        "box_type": "6 x 4 x 3"
+    },
+    {
+        "item_name": "Luminous Eye Corrector SPF 41 - Fair",
+        "quantity": "1",
+        "box_type": "small bubble mailer"
+    },
+    {
+        "item_name": "Luminous Eye Corrector SPF 41 - Medium",
+        "quantity": "1",
+        "box_type": "small bubble mailer"
+    },
+    {
+        "item_name": "Makeup Minimalist Duo - Medium",
+        "quantity": "1",
+        "box_type": "6 x 4 x 3"
+    },
+    {
+        "item_name": "Makeup Minimalist Duo - Fair",
+        "quantity": "1",
+        "box_type": "6 x 4 x 3"
+    },
+    {
+        "item_name": "Vitamin C E + F",
+        "quantity": "1",
+        "box_type": "6 x 4 x 3"
+    },
+    {
+        "item_name": "TINGL® Exfoliating Pads",
+        "quantity": "1",
+        "box_type": "Large Bubble mailer"
+    },
+    {
+        "item_name": "Microdermabrasion Scrub",
+        "quantity": "1",
+        "box_type": "small bubble mailer"
+    },
+    {
+        "item_name": "Advanced Eye Cream",
+        "quantity": "1",
+        "box_type": "small bubble mailer"
+    },
+    {
+        "item_name": "Essential Cleanser",
+        "quantity": "1",
+        "box_type": "9.5 x 7.5 x 4"
+    },
+    {
+        "item_name": "Physical Tinted Moisturizer SPF44",
+        "quantity": "1",
+        "box_type": "Large Bubble mailer"
+    },
+    {
+        "item_name": "Luminous Eye Corrector SPF 41 - Tan",
+        "quantity": "1",
+        "box_type": "small bubble mailer"
+    },
+    {
+        "item_name": "Pre-Cleansing Oil Mini",
+        "quantity": "1",
+        "box_type": "small bubble mailer"
+    },
+    {
+        "item_name": "HPR Eye Cream",
+        "quantity": "1",
+        "box_type": "6 x 4 x 3"
+    },
+    {
+        "item_name": "SPF 25 Lip Balm",
+        "quantity": "1",
+        "box_type": "small bubble mailer"
+    },
+    {
+        "item_name": "Hydration Booster",
+        "quantity": "1",
+        "box_type": "Large Bubble mailer"
+    },
+    {
+        "item_name": "Retinol Body Lotion",
+        "quantity": "1",
+        "box_type": "6 x 4 x 3"
+    },
+    {
+        "item_name": "Soothe & Recovery Cream",
+        "quantity": "1",
+        "box_type": "Large Bubble mailer"
+    },
+    {
+        "item_name": "Vitamin C5 - Large Bag",
+        "quantity": "1",
+        "box_type": "Large Bubble mailer"
+    },
+    {
+        "item_name": "The Best Sellers Bundle Set",
+        "quantity": "1",
+        "box_type": "9.5 x 7.5 x 4"
+    },
+    {
+        "item_name": "Neutralizing Toner",
+        "quantity": "1",
+        "box_type": "9.5 x 7.5 x 4"
+    },
+    {
+        "item_name": "Lip Silk SPF 40 Soft",
+        "quantity": "1",
+        "box_type": "small bubble mailer"
+    },
+    {
+        "item_name": "Advanced Neck Cream",
+        "quantity": "1",
+        "box_type": "Large Bubble mailer"
+    },
+    {
+        "item_name": "24 Hour Acne Serum",
+        "quantity": "1",
+        "box_type": "small bubble mailer"
+    },
+    {
+        "item_name": "C Balm",
+        "quantity": "1",
+        "box_type": "small bubble mailer"
+    },
+    {
+        "item_name": "Broad Spectrum SPF 45",
+        "quantity": "1",
+        "box_type": "Large Bubble mailer"
+    },
+    {
+        "item_name": "Glow Booster Duo",
+        "quantity": "1",
+        "box_type": "9.5 x 7.5 x 4"
+    },
+    {
+        "item_name": "Water Crème Moisturizer",
+        "quantity": "1",
+        "box_type": "9.5 x 7.5 x 4"
+    },
+    {
+        "item_name": "Gentle Acne Cleanser",
+        "quantity": "1",
+        "box_type": "9.5 x 7.5 x 4"
+    },
+    {
+        "item_name": "Comprehensive Acne System",
+        "quantity": "1",
+        "box_type": "9.5 x 7.5 x 4"
+    },
+    {
+        "item_name": "Retinol Complex 0.5%",
+        "quantity": "1",
+        "box_type": "small bubble mailer"
+    },
+    {
+        "item_name": "BHA Toner",
+        "quantity": "1",
+        "box_type": "9.5 x 7.5 x 4"
+    },
+    {
+        "item_name": "Makeup Primer No. 1",
+        "quantity": "1",
+        "box_type": "small bubble mailer"
+    },
+    {
+        "item_name": "Hydra-Fader",
+        "quantity": "1",
+        "box_type": "Large Bubble mailer"
+    },
+    {
+        "item_name": "Barrier Repair Mask",
+        "quantity": "1",
+        "box_type": "6 x 4 x 3"
+    },
+    {
+        "item_name": "Daydream SPF 40",
+        "quantity": "1",
+        "box_type": "6 x 4 x 3"
+    },
+    {
+        "item_name": "Advanced Retexturizer",
+        "quantity": "1",
+        "box_type": "small bubble mailer"
+    },
+    {
+        "item_name": "Shower Oil",
+        "quantity": "1",
+        "box_type": "9.5 x 7.5 x 4"
+    },
+    {
+        "item_name": "FacialRX™ Brightening Moisturizer",
+        "quantity": "1",
+        "box_type": "6 x 4 x 3"
+    },
+    {
+        "item_name": "Needle-less® 4D Volumizing Lip Treatment",
+        "quantity": "1",
+        "box_type": "9.5 x 7.5 x 4"
+    },
+    {
+        "item_name": "FacialRX® Brightening Moisturizer Packette",
+        "quantity": "1",
+        "box_type": "small bubble mailer"
+    },
+    {
+        "item_name": "FacialRX® Daily Peel Pads Packette",
+        "quantity": "1",
+        "box_type": "small bubble mailer"
+    },
+    {
+        "item_name": "Brightening Eye Masks - Single Use",
+        "quantity": "1",
+        "box_type": "small bubble mailer"
+    },
+    {
+        "item_name": "Travel Size FacialRx Brightening Moisturizer",
+        "quantity": "1",
+        "box_type": "9.5 x 7.5 x 4"
+    },
+    {
+        "item_name": "Mini FacialRX® Brightening Eye Masks",
+        "quantity": "1",
+        "box_type": "small bubble mailer"
+    },
+    {
+        "item_name": "Luminous Eye Corrector® SPF 41 - Deep",
+        "quantity": "1",
+        "box_type": "small bubble mailer"
+    },
+    {
+        "item_name": "Exfoliating Body Lotion",
+        "quantity": "1",
+        "box_type": "9.5 x 7.5 x 4"
+    },
+    {
+        "item_name": "Hydra-Plump Toner",
+        "quantity": "1",
+        "box_type": "6 x 4 x 3"
+    },
+    {
+        "item_name": "Gentle Acne Serum",
+        "quantity": "1",
+        "box_type": "small bubble mailer"
+    },
+    {
+        "item_name": "15-Minute Facial Travel Set",
+        "quantity": "1",
+        "box_type": "11 x 9 x 4"
+    },
+    {
+        "item_name": "BarrierIQ™ g(OAT) Cleanser®",
+        "quantity": "1",
+        "box_type": "Large Bubble mailer"
+    },
+    {
+        "item_name": "SPF Radiance Powder Fair",
+        "quantity": "1",
+        "box_type": "small bubble mailer"
+    },
+    {
+        "item_name": "",
+        "sku": "9444",
+        "quantity": "1",
+        "box_type": "small bubble mailer"
+    },
+    {
+        "item_name": "",
+        "sku": "N-4927",
+        "quantity": "1",
+        "box_type": "9.5 x 7.5 x 4"
+    },
+    {
+        "item_name": "",
+        "sku": "5512",
+        "quantity": "1",
+        "box_type": "6 x 4 x 3"
+    },
+    {
+        "item_name": "",
+        "sku": "5551",
+        "quantity": "1",
+        "box_type": "6 x 4 x 3"
+    },
+    {
+        "item_name": "",
+        "sku": "D-K006",
+        "quantity": "1",
+        "box_type": "9.5 x 7.5 x 4"
+    },
+    {
+        "item_name": "",
+        "sku": "5503",
+        "quantity": "1",
+        "box_type": "Large Bubble mailer"
+    },
+    {
+        "item_name": "",
+        "sku": "5503",
+        "quantity": "2",
+        "box_type": "6 x 4 x 3"
+    },
+    {
+        "item_name": "",
+        "sku": "1122",
+        "quantity": "1",
+        "box_type": "small bubble mailer"
+    },
+    {
+        "item_name": "",
+        "sku": "1122",
+        "quantity": "2",
+        "box_type": "6 x 4 x 3"
+    },
+    {
+        "item_name": "Concentrated Foot Cream",
+        "quantity": "1",
+        "box_type": "9.5 x 7.5 x 4"
+    },
+    {
+        "item_name": "Neck Contouring Serum",
+        "quantity": "1",
+        "box_type": "9.5 x 7.5 x 4"
+    },
+    {
+        "item_name": "Concentrated Hand Cream",
+        "quantity": "1",
+        "box_type": "6 x 4 x 3"
+    },
+    {
+        "item_name": "Mini Needle-less® Growth Factor Serum",
+        "quantity": "1",
+        "box_type": "6 x 4 x 3"
+    },
+    {
+        "item_name": "Firm + Brighten Discovery Set",
+        "quantity": "1",
+        "box_type": "11 x 9 x 3"
+    },
+    {
+        "item_name": "Rose gold skin care Spatulas",
+        "quantity": "1",
+        "box_type": "small bubble mailer"
+    },
+    {
+        "item_name": "Lip Silk SPF 40 Bold",
+        "quantity": "1",
+        "box_type": "small bubble mailer"
+    },
+    {
+        "item_name": "SPF Radiance Powder Medium/Tan",
+        "quantity": "1",
+        "box_type": "Large Bubble mailer"
+    },
+    {
+        "item_name": "SmrtSun Broad Spectrum SPF 45",
+        "quantity": "1",
+        "box_type": "Large Bubble mailer"
+    },
+    {
+        "item_name": "FacialRX™ Brightening Eye Masks",
+        "quantity": "1",
+        "box_type": "6 x 4 x 3"
+    },
+    {
+        "item_name": "FacialRXTM Brightening Eye Masks",
+        "quantity": "1",
+        "box_type": "6 x 4 x 3"
+    },
+    {
+        "item_name": "FacialRX® Daily Peel Pads",
+        "quantity": "1",
+        "box_type": "small bubble mailer"
+    },
+    {
+        "item_name": "Mini Essential Cleanser",
+        "quantity": "1",
+        "box_type": "small bubble mailer"
+    }
+]
